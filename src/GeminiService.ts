@@ -18,6 +18,11 @@ interface GeminiRequest {
   };
 }
 
+export interface ConversationTurn {
+  role: 'user' | 'model';
+  text: string;
+}
+
 declare const VertexAI: {
   Endpoints: {
     generateContent: (
@@ -30,11 +35,14 @@ declare const VertexAI: {
 };
 
 export class GeminiService {
-  static generate(prompt: string, projectId: string): string {
+  static generate(history: ConversationTurn[], projectId: string): string {
     const model = `projects/${projectId}/locations/${VERTEX_AI_REGION}/publishers/google/models/${GEMINI_MODEL}`;
 
     const payload: GeminiRequest = {
-      contents: [{ role: 'user', parts: [{ text: prompt }] }],
+      contents: history.map((turn) => ({
+        role: turn.role,
+        parts: [{ text: turn.text }],
+      })),
       generationConfig: {
         temperature: 0.1,
         maxOutputTokens: 2048,

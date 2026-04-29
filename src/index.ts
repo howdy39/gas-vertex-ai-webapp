@@ -1,4 +1,4 @@
-import { GeminiService } from './GeminiService';
+import { GeminiService, ConversationTurn } from './GeminiService';
 
 // eslint-disable-next-line @typescript-eslint/no-unused-vars
 function doGet() {
@@ -6,10 +6,10 @@ function doGet() {
 }
 
 // eslint-disable-next-line @typescript-eslint/no-unused-vars
-function callGemini(prompt: string): string {
+function callGemini(history: ConversationTurn[]): string {
   const projectId = PropertiesService.getScriptProperties().getProperty('GCP_PROJECT_ID');
   if (!projectId) {
     throw new Error('GCP_PROJECT_ID is not set in Script Properties');
   }
-  return GeminiService.generate(prompt, projectId);
+  return GeminiService.generate(history, projectId);
 }
