@@ -125,6 +125,12 @@
     <script>
       var conversationHistory = [];
 
+      document.getElementById('prompt').addEventListener('keydown', function (e) {
+        if (e.key === 'Enter' && e.metaKey) {
+          submitPrompt();
+        }
+      });
+
       function submitPrompt() {
         var textarea = document.getElementById('prompt');
         var prompt = textarea.value.trim();
