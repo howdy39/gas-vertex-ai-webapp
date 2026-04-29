@@ -11,9 +11,6 @@ node_modules/
 # Editor
 .idea/
 
-# Build directory
-dist/
-
 # clasp credentials
 .clasprc.json
 .clasp.json
