@@ -1,75 +1,70 @@
-# gas-clasp-starter
-A starter template for Google Apps Script by [google/clasp](https://github.com/google/clasp)
+# gas-vertex-ai-webapp
+
+Google Apps Script と Vertex AI (Gemini) を組み合わせたウェブアプリ
 
 ## Tech Stack
+
 - [google/clasp](https://github.com/google/clasp)
 - [rollup](https://rollupjs.org/)
 - [TypeScript](http://www.typescriptlang.org/)
 - [ESLint](https://github.com/eslint/eslint)
 - [Prettier](https://prettier.io/)
 - [Jest](https://facebook.github.io/jest/)
+- [Vertex AI (Gemini)](https://cloud.google.com/vertex-ai)
 
 ## Prerequisites
+
 - [Node.js](https://nodejs.org/)
-- [google/clasp](https://github.com/google/clasp)
-  - Global installation is recommended 
+- [google/clasp](https://github.com/google/clasp) (グローバルインストール推奨)
+- Google Cloud Project
+  - Vertex AI API が有効化されていること
 
 ## Getting Started
-### Clone the repository
-```
-git clone --depth=1 https://github.com/howdy39/gas-clasp-starter.git <project_name>
-cd <project_name>
-rm -Rf .git
-```
 
 ### Install dependencies
+
 ```
 npm install
 ```
 
 ### Configuration
-#### Open `.clasp.json`, change scriptId
-What is scriptId ? https://github.com/google/clasp#scriptid-required
-```
+
+#### `.clasp.json` を作成して scriptId を設定する
+
+`.clasp.json` は `.gitignore` に含まれているため、手動で作成してください。  
+scriptId の確認方法: https://github.com/google/clasp#scriptid-required
+
+```json
 {
-  "scriptId": <your_script_id>,
+  "scriptId": "<your_script_id>",
   "rootDir": "dist"
 }
 ```
 
-#### Open `.package.json`, change properties
-The name, version, description, and homepage properties are output as comments at the beginning of the output GAS.
+#### GCP_PROJECT_ID をスクリプトプロパティに設定する
 
-```
-...
-  "name": "your application name",
-  "version": "your application version",
-  "description": "your application description",
-  "homepage" "your repository url"
-...
-```
+GASスクリプトエディタの「プロジェクトの設定」→「スクリプト プロパティ」から以下を設定してください。
 
-#### Open `src/appsscript.json`, change timeZone (optional)
-[Apps Script Manifests](https://developers.google.com/apps-script/concepts/manifests)
-```
-{
-  "timeZone": "Asia/Tokyo", ## Change timeZone
-  "dependencies": {
-  },
-  "exceptionLogging": "STACKDRIVER"
-}
-```
+| プロパティ名 | 値 |
+|---|---|
+| `GCP_PROJECT_ID` | GCPプロジェクトID |
 
+#### Vertex AI Advanced Service を有効化する
 
-### Development and build project
+`src/appsscript.json` に設定済みですが、GASスクリプトエディタの「サービス」から Vertex AI を有効化する必要があります。
+
+### Development and build
+
 ```
 npm run build
 ```
 
-### Push
+### Push to GAS
+
 ```
 npm run push
 ```
 
 ## License
+
 This software is released under the MIT License, see LICENSE.txt.
